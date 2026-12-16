@@ -1,0 +1,41 @@
+==================== 2026-12-16T19:31:17.013094Z | 01a28056-6b92-78a2-912c-0ad52ff31ffc ====================
+19:31:17.013244 [info ]: Installing dbt project and profile setup
+19:31:17.023640 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+19:31:17.023837 [info ]: Success Project created successfully!
+19:31:17.023850 [info ]: Info Project name: jaffle_shop
+19:31:17.023857 [info ]: Info Project directory: jaffle_shop
+19:31:41.598949 [info ]: Info Using existing profile 'jaffle_shop'
+19:31:41.599143 [info ]: Success Set profile 'jaffle_shop' in dbt_project.yml
+19:31:41.599167 [info ]: Validating profile inputs, adapters, and connection
+
+19:31:41.599189 [info ]: dbt 2.0.20
+19:31:41.599408 [info ]: Started loading project
+19:31:41.600445 [info ]: Loading ~/.dbt/profiles.yml
+19:31:41.601177 [info ]: Finished loading project [  0.00s]
+19:31:41.601316 [info ]: Started debugging
+19:31:41.601379 [info ]: Debugging profile: dev
+19:31:41.601400 [info ]: Debugging dbt version: 2.0.20
+19:31:41.601411 [info ]: Debugging platform: linux x86_64 (unix)
+19:31:41.601440 [info ]: Debugging adapter type: duckdb (remote)
+19:31:41.603389 [info ]: Debugging dependencies:
+  git: OK
+19:31:41.603435 [info ]: Debugging connection:
+  "path": "jaffle_shop.duckdb"
+19:31:41.603901 [debug]: DuckDB driver resolved: duckdb 1.5.4
+19:31:41.644359 [debug]: borrow_tlocal_connection() took 40.719019ms
+19:31:41.645476 [debug]: create_debug_span(...).entered() took 27.095µs
+19:31:41.646957 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 987.406µs
+19:31:41.646982 [debug]: reader.schema() took 1.19µs
+19:31:41.647049 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.564219ms
+19:31:41.647085 [debug]: concat_batches + normalize_result_column_names took 31.843µs
+19:31:41.647097 [debug]: record_current_span_status_from_attrs took 9.261µs
+19:31:41.647110 [debug]: Query executed on node unknown:
+select 1 as id
+19:31:41.647134 [debug]: drop(query_span_guard) (span exit/export) took 34.346µs
+19:31:41.647192 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 2.816081ms
+19:31:41.647249 [info ]: Debugging connection test: OK
+19:31:41.650337 [info ]: Debugged All checks passed!
+19:31:41.650373 [info ]: Finished debugging [  0.05s]
+19:31:42.484900 [info ]: 
+==================== Execution Summary =====================
+Finished 'init' successfully for target 'dev' [25.5s]
