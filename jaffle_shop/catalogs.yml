@@ -1,0 +1,35 @@
+catalogs:
+  - name: lakekeeper_catalog
+    type: iceberg_rest
+    table_format: iceberg
+    config:
+      duckdb:
+        endpoint: "https://<lakekeeper-host>/catalog"
+        secret: my_iceberg_secret
+
+# catalogs.yml
+catalogs:
+  - name: mi_catalogo_iceberg
+    type: iceberg_rest # O 'horizon', 'unity', 'glue' según el proveedor
+    table_format: iceberg
+    config:
+      duckdb:
+        warehouse: mi_warehouse
+        endpoint: "https://tu-catalogo.com"
+        secret: mi_secreto_iceberg
+
+# ~/.dbt/profiles.yml
+mi_perfil:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ':memory:'
+      schema: RAW
+      secrets:
+        - type: iceberg
+          name: mi_secreto_iceberg
+          client_id: "{{ env_var('ICEBERG_CLIENT_ID') }}" # Déjalo vacío ("") si usas PAT en Snowflake Horizon
+          client_secret: "{{ env_var('ICEBERG_CLIENT_SECRET') }}"
+          oauth2_server_uri: "https://tu-catalogo.com"
+          oauth2_scope: "PRINCIPAL_ROLE:ALL" # Ejemplo Polaris; en Horizon usa "session:role:TU_ROL"
